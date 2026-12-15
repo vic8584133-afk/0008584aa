@@ -22,7 +22,7 @@ jobs:
           ROOT=$(find /tmp/r34-project -name settings.gradle.kts -printf '%h\n' | head -n 1)
           test -n "$ROOT"
           cp -a "$ROOT"/. .
-      
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
@@ -31,6 +31,15 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
