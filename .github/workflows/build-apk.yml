@@ -27,6 +27,10 @@ jobs:
           test -n "$ROOT"
           cp -a "$ROOT"/. .
 
+      - name: Fix Kotlin source
+        run: |
+          sed -i '/singleLine = false/d' app/src/main/java/com/r34downloader/android/MainActivity.kt
+
       - name: Fix Java and Kotlin JVM targets
         run: |
           cat > app/build.gradle.kts <<'EOF'
